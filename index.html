@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BountyScope — Agentic Bug Bounty Policy Evaluator</title>
+  <meta name="description" content="Browser-native multi-agent network that evaluates bug bounty policies before you hunt. Powered by Open Agentic Web spec." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🛡️%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <circle cx="12" cy="11" r="3"></circle>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">BountyScope</h1>
+          <p class="brand-subtitle">Open Agentic Web &bull; Browser Runtime</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span class="status-pill" id="engineStatusPill">
+          <span class="status-dot"></span>
+          <span id="engineStatusText">Local Rules Engine</span>
+        </span>
+        <button class="btn btn-ghost" id="openSpecBtn" title="Inspect Agent Network JSON">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+          <span>Network JSON</span>
+        </button>
+        <button class="btn btn-ghost" id="openSettingsBtn" title="Configure optional BYO LLM API Key">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+          <span>LLM Key</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Strip -->
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="badge-row">
+          <span class="badge badge-cyan">3-Agent Pipeline</span>
+          <span class="badge badge-emerald">Zero Backend</span>
+          <span class="badge badge-muted">Works Offline</span>
+        </div>
+        <h2>Evaluate any bug bounty policy <span class="gradient-text">before you send a single request.</span></h2>
+        <p class="hero-desc">
+          Built for beginner hunters. Paste a program policy and watch three specialized browser agents
+          <strong>(Scope &rarr; Risk &rarr; Plan)</strong> score suitability, flag legal hazards, and generate a safe hunt checklist.
+        </p>
+      </div>
+    </section>
+
+    <!-- Main Workspace Grid -->
+    <div class="workspace-grid">
+      <!-- Left Column: Input + Agent Pipeline -->
+      <section class="panel input-panel">
+        <div class="panel-header">
+          <div>
+            <h3>Program Policy Input</h3>
+            <p class="panel-sub">Paste raw text from HackerOne, Bugcrowd, Intigriti, or a private program.</p>
+          </div>
+          <span class="char-counter" id="charCount">0 chars</span>
+        </div>
+
+        <div class="sample-bar">
+          <span class="sample-label">Load example:</span>
+          <button class="chip" data-sample="novacloud">NovaCloud (Beginner-Friendly)</button>
+          <button class="chip" data-sample="acmepay">AcmePay (Strict FinTech)</button>
+          <button class="chip" data-sample="vaultex">VaultEx (High Risk)</button>
+        </div>
+
+        <textarea
+          id="policyInput"
+          class="policy-textarea"
+          placeholder="Paste the bug bounty program policy here (scope, out-of-scope, rate limits, KYC, safe harbor, rewards, prohibitions)..."
+          spellcheck="false"
+        ></textarea>
+
+        <div class="input-actions">
+          <button class="btn btn-primary" id="runAgentsBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+            <span>Run Agent Network</span>
+          </button>
+          <button class="btn btn-secondary" id="clearInputBtn">Clear</button>
+        </div>
+
+        <!-- Live Agent Pipeline Visualizer -->
+        <div class="pipeline-card">
+          <div class="pipeline-header">
+            <span class="pipeline-title">Agent Execution Graph</span>
+            <span class="pipeline-meta" id="pipelineMeta">Ready</span>
+          </div>
+          <div class="pipeline-steps">
+            <div class="agent-node" id="node-scope" data-state="idle">
+              <div class="agent-node-top">
+                <span class="agent-dot"></span>
+                <span class="agent-name">Scope Agent</span>
+                <span class="agent-latency" id="lat-scope">—</span>
+              </div>
+              <p class="agent-desc">Extracts in-scope assets, exclusions &amp; clarity.</p>
+            </div>
+            <div class="pipeline-arrow" aria-hidden="true">&rarr;</div>
+            <div class="agent-node" id="node-risk" data-state="idle">
+              <div class="agent-node-top">
+                <span class="agent-dot"></span>
+                <span class="agent-name">Risk Agent</span>
+                <span class="agent-latency" id="lat-risk">—</span>
+              </div>
+              <p class="agent-desc">Flags bans, rate limits, KYC &amp; safe harbor.</p>
+            </div>
+            <div class="pipeline-arrow" aria-hidden="true">&rarr;</div>
+            <div class="agent-node" id="node-plan" data-state="idle">
+              <div class="agent-node-top">
+                <span class="agent-dot"></span>
+                <span class="agent-name">Plan Agent</span>
+                <span class="agent-latency" id="lat-plan">—</span>
+              </div>
+              <p class="agent-desc">Builds safe, in-scope hunting checklist.</p>
+            </div>
+          </div>
+
+          <details class="trace-details">
+            <summary>View Agent Trace Log</summary>
+            <pre class="trace-log" id="traceLog">Waiting for run...</pre>
+          </details>
+        </div>
+      </section>
+
+      <!-- Right Column: Results Dashboard -->
+      <section class="results-column">
+        <!-- Empty State -->
+        <div class="panel empty-state" id="emptyState">
+          <div class="empty-icon" aria-hidden="true">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <path d="M9 12l2 2 4-4"></path>
+            </svg>
+          </div>
+          <h3>Ready to inspect your next target</h3>
+          <p>Choose one of the sample policies on the left or paste your own text, then click <strong>Run Agent Network</strong>.</p>
+        </div>
+
+        <!-- Results Content -->
+        <div id="resultsContainer" class="results-container hidden">
+          <!-- Suitability Score Card -->
+          <div class="panel score-panel">
+            <div class="score-main">
+              <div class="gauge-wrap">
+                <svg class="score-gauge" viewBox="0 0 120 120">
+                  <circle class="gauge-bg" cx="60" cy="60" r="52"></circle>
+                  <circle class="gauge-progress" id="scoreRing" cx="60" cy="60" r="52" stroke-dasharray="326.7" stroke-dashoffset="326.7"></circle>
+                </svg>
+                <div class="gauge-center">
+                  <span class="score-number" id="scoreNumber">0</span>
+                  <span class="score-grade" id="scoreGrade">-</span>
+                </div>
+              </div>
+              <div class="score-info">
+                <div class="verdict-row">
+                  <span class="verdict-badge" id="verdictBadge">Pending</span>
+                  <span class="mode-tag" id="resultModeTag">Local Rules</span>
+                </div>
+                <h3 id="programHeadline">Program Evaluation</h3>
+                <p id="verdictSummary" class="score-summary"></p>
+                <div class="score-bars">
+                  <div class="mini-bar">
+                    <span>Scope Clarity</span>
+                    <div class="bar-track"><div class="bar-fill cyan" id="barScope"></div></div>
+                    <strong id="valScope">0%</strong>
+                  </div>
+                  <div class="mini-bar">
+                    <span>Safety &amp; Legal</span>
+                    <div class="bar-track"><div class="bar-fill emerald" id="barSafety"></div></div>
+                    <strong id="valSafety">0%</strong>
+                  </div>
+                  <div class="mini-bar">
+                    <span>Beginner Readiness</span>
+                    <div class="bar-track"><div class="bar-fill violet" id="barReady"></div></div>
+                    <strong id="valReady">0%</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="global-actions">
+              <button class="btn btn-copy" data-copy="full">Copy Full Report</button>
+              <button class="btn btn-secondary" id="downloadMdBtn">Download .md</button>
+              <button class="btn btn-secondary" id="downloadTraceBtn">Export Trace</button>
+            </div>
+          </div>
+
+          <!-- Quick Facts Strip -->
+          <div class="facts-grid">
+            <div class="fact-card">
+              <span class="fact-label">Safe Harbor</span>
+              <strong class="fact-value" id="factSafeHarbor">—</strong>
+            </div>
+            <div class="fact-card">
+              <span class="fact-label">Rate Limit</span>
+              <strong class="fact-value" id="factRateLimit">—</strong>
+            </div>
+            <div class="fact-card">
+              <span class="fact-label">KYC / Payout ID</span>
+              <strong class="fact-value" id="factKyc">—</strong>
+            </div>
+            <div class="fact-card">
+              <span class="fact-label">Rewards Hint</span>
+              <strong class="fact-value" id="factRewards">—</strong>
+            </div>
+          </div>
+
+          <!-- Scope Agent Output -->
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h3>Scope Agent &mdash; Asset Boundaries</h3>
+                <p class="panel-sub">Verified targets vs. explicit exclusions extracted from policy.</p>
+              </div>
+              <button class="btn btn-xs" data-copy="scope">Copy</button>
+            </div>
+            <div class="scope-grid">
+              <div class="scope-col">
+                <h4 class="scope-title in">In-Scope Assets</h4>
+                <ul class="tag-list" id="inScopeList"></ul>
+              </div>
+              <div class="scope-col">
+                <h4 class="scope-title out">Out-of-Scope / Excluded</h4>
+                <ul class="tag-list" id="outScopeList"></ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Risk Agent Output -->
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h3>Risk Agent &mdash; Flags &amp; Guardrails</h3>
+                <p class="panel-sub">Color-coded prohibitions, rate limits, KYC checks, and safe harbor status.</p>
+              </div>
+              <button class="btn btn-xs" data-copy="risks">Copy</button>
+            </div>
+            <div class="filter-bar" id="riskFilterBar">
+              <button class="filter-chip active" data-filter="all">All</button>
+              <button class="filter-chip" data-filter="critical">Critical</button>
+              <button class="filter-chip" data-filter="high">High</button>
+              <button class="filter-chip" data-filter="medium">Medium</button>
+              <button class="filter-chip" data-filter="safe">Safe</button>
+            </div>
+            <div class="risk-list" id="riskList"></div>
+          </div>
+
+          <!-- Plan Agent Output -->
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h3>Plan Agent &mdash; Safe Hunt Checklist</h3>
+                <p class="panel-sub">Interactive pre-hunt &amp; testing steps tailored to this program's rules.</p>
+              </div>
+              <div class="panel-header-actions">
+                <span class="check-progress" id="checkProgress">0 / 0 done</span>
+                <button class="btn btn-xs" data-copy="plan">Copy</button>
+              </div>
+            </div>
+            <div class="checklist-progress-bar">
+              <div class="checklist-progress-fill" id="checklistProgressFill"></div>
+            </div>
+            <div class="checklist-phases" id="checklistPhases"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>
+      <strong>BountyScope</strong> &bull; Built for the Open Agentic Web Challenge (Devpost) &bull;
+      Runs 100% client-side with zero backend. Always verify official program terms before testing.
+    </p>
+  </footer>
+
+  <!-- Modal: Optional BYO LLM Settings -->
+  <div class="modal-backdrop hidden" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="settingsTitle">Optional LLM API Key (BYO)</h3>
+        <button class="icon-close" data-close="settingsModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-note">
+          BountyScope runs completely <strong>without an API key</strong> using its deterministic local rule engine.
+          If you want deeper semantic analysis, enter your own key below. It stays in your browser's
+          <code>localStorage</code> and is only sent directly to your chosen provider.
+        </p>
+
+        <label class="field-label" for="llmProvider">Provider</label>
+        <select id="llmProvider" class="field-input">
+          <option value="none">None — Use Local Rule Engine (Default)</option>
+          <option value="gemini">Google Gemini API</option>
+          <option value="openai">OpenAI / Compatible API</option>
+        </select>
+
+        <div id="llmKeyFields" class="hidden">
+          <label class="field-label" for="llmApiKey">API Key</label>
+          <input type="password" id="llmApiKey" class="field-input" placeholder="AIza... or sk-..." autocomplete="off" />
+
+          <label class="field-label" for="llmModel">Model Name</label>
+          <input type="text" id="llmModel" class="field-input" placeholder="gemini-2.5-flash" />
+
+          <div id="customEndpointWrap" class="hidden">
+            <label class="field-label" for="llmEndpoint">Chat Completions Endpoint</label>
+            <input type="url" id="llmEndpoint" class="field-input" placeholder="https://api.openai.com/v1/chat/completions" />
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="clearKeyBtn">Clear Key</button>
+        <button class="btn btn-primary" id="saveSettingsBtn">Save Settings</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Agent Network JSON Inspector -->
+  <div class="modal-backdrop hidden" id="specModal" role="dialog" aria-modal="true" aria-labelledby="specTitle">
+    <div class="modal modal-wide">
+      <div class="modal-header">
+        <div>
+          <h3 id="specTitle">Open Agentic Web Network Definition</h3>
+          <p class="panel-sub"><code>agents/bountyscope-network.json</code></p>
+        </div>
+        <button class="icon-close" data-close="specModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <pre class="code-view" id="specJsonView">Loading...</pre>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="copySpecBtn">Copy JSON</button>
+        <button class="btn btn-primary" id="downloadSpecBtn">Download .json</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

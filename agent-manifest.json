@@ -1,0 +1,26 @@
+{
+  "brand": {
+    "name": "BountyScope",
+    "tagline": "Evaluate any bug bounty policy before you send a single request."
+  },
+  "networks": [
+    {
+      "name": "bountyscope",
+      "front_man": "bountyscope_orchestrator",
+      "hocon": "bountyscope.network.json",
+      "description": "Browser-native multi-agent network that evaluates bug bounty program policies for beginners before hunting.",
+      "sample_queries": [
+        "Evaluate this bug bounty policy for a beginner: <paste policy text>"
+      ]
+    }
+  ],
+  "llm_router": {
+    "byok": true,
+    "note": "Local rules engine by default; optional visitor BYO Gemini or OpenAI-compatible key."
+  },
+  "peer_policy": "closed",
+  "allowed_peers": [],
+  "deployment": {
+    "mode": "static"
+  }
+}

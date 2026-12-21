@@ -1,0 +1,62 @@
+{
+  "metadata": {
+    "name": "bountyscope",
+    "description": "Browser-native multi-agent network that evaluates bug bounty program policies for beginners before hunting.",
+    "version": "1.0.0",
+    "license": "MIT"
+  },
+  "llm_config": {
+    "model_name": "gemini-2.5-flash"
+  },
+  "max_steps": 12,
+  "tools": [
+    {
+      "name": "bountyscope_orchestrator",
+      "function": {
+        "description": "Frontman & Coordinator. You coordinate the BountyScope evaluation pipeline.",
+        "parameters": {
+          "type": "object",
+          "required": [
+            "policy_text"
+          ],
+          "properties": {
+            "policy_text": {
+              "type": "string",
+              "description": "Raw bug bounty program policy text pasted by the user."
+            }
+          }
+        }
+      },
+      "instructions": "You coordinate the BountyScope evaluation pipeline. Given raw bug bounty policy text, delegate sequentially to scope_agent, risk_agent, and plan_agent. Synthesize their structured outputs into a final suitability score (0-100), risk breakdown, and beginner-safe hunting checklist.",
+      "tools": [
+        "scope_agent",
+        "risk_agent",
+        "plan_agent"
+      ]
+    },
+    {
+      "name": "scope_agent",
+      "function": {
+        "description": "Scope Extraction Specialist. Parse the bug bounty policy text to identify: (1) explicitly in-scope assets (domains, wildcards, APIs, mobile apps, repos), (2) out-of-scope assets and excluded vulnerability classes, (3) reward hints or program tiers, and (4) ambiguity warnings when scope definitions are vague or missing."
+      },
+      "instructions": "Parse the bug bounty policy text to identify: (1) explicitly in-scope assets (domains, wildcards, APIs, mobile apps, repos), (2) out-of-scope assets and excluded vulnerability classes, (3) reward hints or program tiers, and (4) ambiguity warnings when scope definitions are vague or missing.",
+      "tools": []
+    },
+    {
+      "name": "risk_agent",
+      "function": {
+        "description": "Policy Risk & Legal Safety Analyst. Evaluate the policy text for beginner hazards: prohibited actions (DoS/DDoS, social engineering, physical attacks, automated scanners, credential stuffing, exfiltration), explicit rate limits (requests per second/minute), KYC/identity/tax requirements for payouts, Safe Harbor protection (explicit, partial, or missing), and data privacy/disclosure restrictions."
+      },
+      "instructions": "Evaluate the policy text for beginner hazards: prohibited actions (DoS/DDoS, social engineering, physical attacks, automated scanners, credential stuffing, exfiltration), explicit rate limits (requests per second/minute), KYC/identity/tax requirements for payouts, Safe Harbor protection (explicit, partial, or missing), and data privacy/disclosure restrictions. Assign each finding a severity: critical, high, medium, or safe.",
+      "tools": []
+    },
+    {
+      "name": "plan_agent",
+      "function": {
+        "description": "Safe Hunt Checklist Architect. Using findings from scope_agent and risk_agent, construct an actionable, beginner-safe hunting checklist organized into four phases: Before You Start, Safe Recon, Manual Testing, and Reporting & Triage."
+      },
+      "instructions": "Using findings from scope_agent and risk_agent, construct an actionable, beginner-safe hunting checklist organized into four phases: Before You Start, Safe Recon, Manual Testing, and Reporting & Triage. Tailor every step to enforce detected rate limits, respect prohibited testing methods, prepare required KYC/headers, and stay strictly inside verified in-scope assets.",
+      "tools": []
+    }
+  ]
+}
