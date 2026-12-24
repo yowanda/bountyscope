@@ -1,5 +1,40 @@
-# BountyScope
+<!-- yowanda-polish:start -->
+<div align="center">
 
+# 🛡️ BountyScope
+
+### Browser-native multi-agent tool that scores bug bounty program suitability and flags policy hazards before testing.
+
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=17&duration=2800&pause=900&color=2F81F7&center=true&vCenter=true&width=720&lines=Browser-native+multi-agent+tool+that+scores+bug+bounty+program%E2%80%A6;Security+Tooling+%C2%B7+JavaScript;Built+by+%40yowanda" alt="Project typing banner" />
+
+<br/>
+
+![Stack: JavaScript](https://img.shields.io/badge/Stack-JavaScript-2f81f7?style=for-the-badge&logo=javascript&logoColor=white) ![Type: Security Tooling](https://img.shields.io/badge/Type-Security%20Tooling-24292f?style=for-the-badge) [![Stars](https://img.shields.io/github/stars/yowanda/bountyscope?style=for-the-badge&color=2f81f7)](https://github.com/yowanda/bountyscope/stargazers) [![Last commit](https://img.shields.io/github/last-commit/yowanda/bountyscope?style=for-the-badge&color=2f81f7)](https://github.com/yowanda/bountyscope/commits) [![Live demo](https://img.shields.io/badge/Live-Demo-2f81f7?style=for-the-badge&logo=githubpages&logoColor=white)](https://yowanda.github.io/bountyscope/)
+
+</div>
+
+---
+
+## ✨ At a glance
+
+| | |
+|---|---|
+| **Project** | `bountyscope` |
+| **Category** | 🛡️ Security Tooling |
+| **Primary stack** | JavaScript |
+| **Visibility** | Public |
+| **Link** | [Open link](https://yowanda.github.io/bountyscope/) |
+
+<details>
+<summary><b>About this repository</b></summary>
+
+Part of [@yowanda](https://github.com/yowanda)'s security tooling portfolio. The original project documentation is preserved below.
+
+</details>
+
+---
+
+<!-- yowanda-polish:end -->
 **A browser-native multi-agent network that helps beginner bug bounty hunters evaluate program policies before sending a single request.**
 
 Built for the **Open Agentic Web Challenge** (Devpost, deadline January 11, 2027).
@@ -98,3 +133,13 @@ BountyScope is an educational planning assistant, not legal advice. Always read 
 
 ## License
 MIT License — see [`LICENSE`](LICENSE).
+
+---
+
+<div align="center">
+
+Built and maintained by [@yowanda](https://github.com/yowanda) · [Back to top](#readme)
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=2f81f7&height=70&section=footer" alt="" />
+
+</div>
